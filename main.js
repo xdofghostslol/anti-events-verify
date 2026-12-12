@@ -7,10 +7,10 @@ let token = null;
 
 // Inside Discord every request to this site has to go through the /.proxy/ prefix
 async function api(name, body) {
-  const res = await fetch(`/.proxy/api/${name}`, {
+  const res = await fetch("/.proxy/api", {
     method: "POST",
     headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-    body: JSON.stringify(body || {})
+    body: JSON.stringify({ ...(body || {}), a: name })
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
